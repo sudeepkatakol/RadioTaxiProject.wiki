@@ -1,4 +1,4 @@
-                       **Package name: auth**
+##**Package name: auth**
 
 **Class Name: InitialiseApp**
 
@@ -41,7 +41,9 @@
 
 
 
-                                      **Package name:db**
+##**Package name: db**
+
+
 
 **Class Name: AccessDB**
 
@@ -62,212 +64,158 @@
 
 
 
-Package Name : payment
-
-Class Name : FareCalculator
-
-Responsibilities
-Collaborators
-1. Calculates the rides fare
-2. Calculates the profit for the driver
-3. Calculates the commission for the platform.
+##**Package Name : payment**
 
 
+**Class Name : FareCalculator**
 
-Class Name : PaymentManager
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Calculates the rides fare   |           |
+|Calculates the profit for the driver| |
+|Calculates the commission for the platform||
 
-Responsibilities
-Collaborators
-1. Transfers the money to the driver and the platform and then books a ride.
-2. Checks the balance,if the money transfer is accurate or not
+**Class Name : PaymentManager**
 
-1. AccessDB
-2. FareCalculator
-
-
-
-
-
-
-
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Transfers the money to the driver and the platform and then books a ride   |   AccessDB        |
+|Checks the balance,if the money transfer is accurate or not|FareCalculator |
+ 
 
 
+##**Package name: roles**
 
 
+**Class Name:Profile**
 
-Package name: roles
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Welcomes the user   |    |
 
-Class Name:Profile
-Responsibilities
-Collaborators
-1. Welcomes the user
+**Class Name: ProfileServlet**
 
-
-
-Class Name:ProfileServlet
-
-Responsibilities
-Collaborators
-1. Serves the profile page for user (Admin, Rider and Driver)
-2. Serves the profile page to the user based on his account type (Admin, Rider and Driver)
-1. Admin
-2. Driver
-3. Rider
-4. Profile
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Serves the profile page for user (Admin, Rider and Driver)   |  Admin  |
+|Serves the profile page to the user based on his account type (Admin, Rider and Driver)|Driver|
+|| Rider|
+||Profile|
+ 
 
 
+**Class Name: UpdateProfileServlet**
 
-Class Name:UpdateProfileServlet
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Updates a driver’s or rider’s password  | AccessDB |
+||Rider|
+|| Driver|
+ 
 
-Responsibilities
-Collaborators
-1. Updates a driver’s or rider’s password
-1. AccessDB
-2. Rider
-3. Driver
+
+**Class Name:User**
+
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Stores and returns username of a user |  |
+|Stores and returns name of a user||
+|Stores and returns mobile number of a user| |
+|Stores and returns balance of a user||
 
 
 
 
-
-Class Name:User
-
-Responsibilities
-Collaborators
-1. Stores and returns username of a user
-2. Stores and returns name of a user
-3. Stores and returns mobile number of a user
-4. Stores and returns balance of a user
+##**Package Name : roles.admin**
 
 
+**Class Name : Admin**
 
-
-
-
-
-Package Name : roles.admin
-
-Class Name : Admin
 Super Class : User
-Responsibilities
-Collaborators
-1. Knows information about the admin.
-2. Approves the registration of the driver.
-3. Provides a list of drivers that have not been approved yet.
 
-1. AccessDB
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Knows information about the admin |  AccessDB |
+|Approves the registration of the driver||
+|Provides a list of drivers that have not been approved yet| |
 
-Class Name : ApproveDriverServlet
+**Class Name : ApproveDriverServlet**
 
-Responsibilities
-Collaborators
-1. Serves a list of all unverified drivers to the admin.
-2. Performs approval of driver by the admin.
-1. Admin
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Serves a list of all unverified drivers to the admin. |  Admin |
+|Performs approval of driver by the admin.||
 
 
 
+##**Package name: roles.rider**
 
 
+**Class Name: Booking**
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Package name: roles.rider
-
-Class Name:Booking
-
-Responsibilities
-Collaborators
-1. Books the required cab
-
-1. BookingServlet
-2. PaymentManager
-					
-Class Name:BookingServlet
-
-Responsibilities
-Collaborators
-1. Handles request to book a cab	
-2. Reads the user information
-3. Reads the booking information
-
-1. Booking
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Books the required cab | BookingServlet |
+|| PaymentManager|
 
 					
+**Class Name: BookingServlet**
 
-Class Name:Rider
+
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Handles request to book a cab | Booking |
+|Reads the user information| |
+|Reads the booking information||
+					
+
+**Class Name:Rider**
+
 Super Class:User
 
-Responsibilities
-Collaborators
-1. Knows information about user
-2. Registers a user as rider
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Knows information about user | AccessDB |
+|Registers a user as rider||
 
-1. AccessDB
-					
-Class Name:RegisterRiderServlet
+			
+**Class Name: RegisterRiderServlet**
 
-Responsibilities
-Collaborators
-1. Reads the information entered by a user.			
-
-1. Rider			
-					
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Reads the information entered by a user | Rider |
+		
+##**Package Name : roles.driver**
 
 
+**Class Name : Driver**
 
-
-
-
-Package Name : roles.driver
-
-Class Name : Driver
 Super Class: User
-Responsibilities
-Collaborators
-1. Knows information about driver.
-2. Registers the driver 
-3. Provides a list of rides that have not been accepted by any driver.
-4. Confirms the drivers username with the bookingId as entered in the database.
 
-1. AccessDB
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Knows information about driver| AccessDB |
+|Registers the driver||
+|Provides a list of rides that have not been accepted by any driver||
+|Confirms the drivers username with the bookingId as entered in the database||
 
-Class Name : ConfirmMatchServlet
+**Class Name : ConfirmMatchServlet**
 
-Responsibilities
-Collaborators
-1. Cross-checks the driver’s username with the bookingId and ensures that only a driver can access this feature. 
-1. Driver
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Cross-checks the driver’s username with the bookingId and ensures that only a driver can access this feature |Driver|
 
+**Class Name : RegisterDriverServlet**
 
-Class Name : RegisterDriverServlet
-
-Responsibilities
-Collaborators
-1. Reads the information entered by the user who wants to register as a driver.
-2. Register the driver.
-1. Driver
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Reads the information entered by the user who wants to register as a driver |Driver|
+|Register the driver||
 
 
-Class Name : DisplayQueuedRidesServlet
+**Class Name : DisplayQueuedRidesServlet**
 
-Responsibilities
-Collaborators
-1. Serves a list of rides that have not been accepted by any drivers yet and ensures that only a driver can access this feature. 
-1. Driver
 
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Serves a list of rides that have not been accepted by any drivers yet and ensures that only a driver can access this feature|Driver|
