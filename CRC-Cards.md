@@ -1,22 +1,18 @@
-Package name: auth
+**Package name: auth**
 
-Class Name:InitialiseApp
+**Class Name: InitialiseApp**
 
 | Responsibilities                             | Collaborators        |
-|:--------------------------------------------:|:--------------------:|
+|:---------------------------------------------|:---------------------|
 | Establishes connection with the Database     |  AccessDB            |
 
+**Class Name: Login**
 
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Returns the user object     |  AccessDB            |
+| Allows a user to login to to the system | User |
 
-
-Class Name:Login
-
-Responsibilities
-Collaborators
-1. Returns the user object	
-2. Allows a user to login to to the system
-1. AccessDB
-2. User
 
 
 Class Name:LoginServlet
