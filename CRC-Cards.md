@@ -1,4 +1,4 @@
-**Package name: auth**
+                       **Package name: auth**
 
 **Class Name: InitialiseApp**
 
@@ -15,21 +15,20 @@
 
 
 
-Class Name:LoginServlet
+**Class Name: LoginServlet**
 
-Responsibilities
-Collaborators
-1. Reads the username, password and usertype			
-2. Creates a new session for the User
-1. User
-2. Login
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+|Reads the username, password and usertype   |  User           |
+|Creates a new session for the User|  Login|
 
 			
-Class Name:LogoutServlet
+**Class Name: LogoutServlet**
 
-Responsibilities
-Collaborators
-1. Invalidates an existing session
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Invalidates an existing session   |             |
+
 
 
 					
@@ -42,52 +41,24 @@ Collaborators
 
 
 
-Package name:db
+                                      **Package name:db**
 
-Class Name: AccessDB
+**Class Name: AccessDB**
 
-Responsibilities
-Collaborators
-1. Establishes connectivity to the Database
-2. Encrypts passwords
-3. Adds a new user’s information to the database
-4. Updates a password change in the database for all user types.
-5. Updates database when a new ride is booked
-6. Returns user information read from the database
-7. Returns a list of unregistered drivers to the admin obtained from the database.
-8. Approves unregistered driver.
-9. Returns a list of rides that have not been matched by any driver yet.
-10. Confirms the match between the Booking-Id and the driver’s username and does the payment transaction between the driver and the rider.
-11. Allows the users to login.
-12. Returns the sum of fares for all the booked cabs  
-1. User
-2. Admin
-3. Driver
-4. Rider
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Responsibilities                             | Collaborators        |
+|:---------------------------------------------|:---------------------|
+| Establishes connectivity with the Database     | User            |
+|Encrypts passwords|Admin|
+|Adds a new user’s information to the database |Driver |
+| Updates a password change in the database for all user types| Rider|
+|Updates database when a new ride is booked||
+|Returns user information read from the database||
+|Returns a list of unregistered drivers to the admin obtained from the database.||
+|Approves unregistered driver||
+|Returns a list of rides that have not been matched by any driver yet||
+|Confirms the match between the Booking-Id and the driver’s username and does the payment transaction between the driver and the rider||
+|Allows the users to login||
+|Returns the sum of fares for all the booked cabs||
 
 
 
