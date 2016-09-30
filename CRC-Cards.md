@@ -7,16 +7,12 @@
 
 Package name: auth
 Class Name:InitialiseApp
+
 | Responsibilities                             | Collaborators        |
 |:--------------------------------------------:|:--------------------:|
 | Establishes connection with the Database     |  AccessDB            |
 
 
-
-
- | 
-1. 
-1.
 
 
 Class Name:Login
